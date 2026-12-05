@@ -6,6 +6,7 @@ on:
 env:
     DOTNET_VERSION: 10.0.x
     PROJECT_PATH: src/MyApp/MyApp.csproj
+    BUILD_CONFIGURATION: Release
 
 jobs:
     build:
@@ -21,6 +22,9 @@ jobs:
               uses: actions/setup-dotnet@v4
               with:
                   dotnet-version: ${{ env.DOTNET_VERSION }}
+            - name: Show SDK version
+              shell: bash
+              run: dotnet --version
             - name: Restore dependencies
               shell: bash
               run: dotnet restore "$PROJECT_PATH"
