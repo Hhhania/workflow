@@ -5,7 +5,7 @@ on:
 
 env:
     DOTNET_VERSION: 10.0.x
-    PROJECT_PATH: src/MyProject/MyProject.csproj
+    PROJECT_PATH: src/MyApp/MyApp.csproj
 
 jobs:
     build:
