@@ -32,6 +32,9 @@ jobs:
               run: echo "Runner is ready"
             - name: Checkout repository
               uses: actions/checkout@v3
+            - name: Check repository structure
+              shell: bash
+              run: bash scripts/check-repository-structure.sh "$PROJECT_PATH"
             - name: Setup .NET
               uses: actions/setup-dotnet@v4
               with:
@@ -48,3 +51,4 @@ jobs:
             - name: Run project
               shell: bash
               run: dotnet run --project "$PROJECT_PATH" --configuration Release --no-build
+            
