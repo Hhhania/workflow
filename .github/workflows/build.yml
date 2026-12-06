@@ -76,4 +76,6 @@ jobs:
                   dotnet-version: "10.0.x"
             - name: Verify code formatting
               shell: bash
-              run: dotnet format --verify-no-changes
+              run: |
+                  dotnet format src/MyApp/MyApp.csproj --verify-no-changes
+                  dotnet format tests/MyApp.Tests/MyApp.Tests.csproj --verify-no-changes
