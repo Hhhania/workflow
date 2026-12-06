@@ -79,3 +79,18 @@ jobs:
               run: |
                   dotnet format src/MyApp/MyApp.csproj --verify-no-changes
                   dotnet format tests/MyApp.Tests/MyApp.Tests.csproj --verify-no-changes
+    test:
+        runs-on: ubuntu-latest
+        needs: build
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+            - name: Setup .NET
+              uses: actions/setup-dotnet@v4
+              with:
+                  dotnet-version: "10.0.x"
+            - name: Restore test dependencies
+              run: dotnet restore tests/MyApp.Tests/MyApp.Tests.csproj
+            - name: Run tests with TRX report
+              run: dotnet test tests/MyApp.Tests/MyApp.Tests.csproj --no-restore --logger "trx;LogFileName=test-results.trx" --results-directory ./TestResults
